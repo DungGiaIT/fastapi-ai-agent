@@ -169,7 +169,7 @@ class apartmentMetaOutput(BaseModel):
         )
     )
 
-class ValidationOutput(BaseModel):
+class validationOutput(BaseModel):
     status: validationStatus = Field(
         ...,
         description="PASS nếu thông tin khớp hoàn toàn với DB. FAIL nếu có sai lệch hoặc thiếu thông tin quan trọng."
@@ -223,15 +223,15 @@ class listingVerifiedOutput(BaseModel):
             "VD: ['phong_khach', 'phong_ngu', 'bep', 'ban_cong', 'ho_boi']"
         ),
     )
-    validation: ValidationOutput
+    validation: validationOutput
 
     @model_validator(mode="after")
     def sync_status_with_validation(self) -> listingVerifiedOutput:
-        if self.validation.status == validationStatus.FAIL:
-            self.listing.status = listingStatus.DRAFT
+        if self.validation.status == validationStatus.Fail:
+            self.listing.status = listingStatus.Draft
         return self
 
-class VerifyListingResponse(BaseModel):
+class verifyListingResponse(BaseModel):
     success: bool
     data: Optional[listingVerifiedOutput] = None
     error: Optional[str] = None
